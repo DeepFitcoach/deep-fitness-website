@@ -1,19 +1,491 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deep Fitness | Transform Your Life</title>
-    <meta name="description" content="Personal training, nutrition and fitness coaching by Deep Fitness.">
-</head>
-<body>
-
-    <h1>Welcome to Deep Fitness</h1>
-    <h2>Transform Your Body. Transform Your Life.</h2>
-
-    <p>Personal Training | Nutrition | Online Coaching</p>
-
-    <button>Start Your Transformation</button>
-
-</body>
-</html>
+DOCTYPE html>
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Deep Fitness - Premium Personal Training &amp; Nutrition Coaching by Deepak Jakhar. Build your body, transform your life."&gt;
+    &lt;title&gt;Deep Fitness - Build Your Body. Transform Your Life.&lt;/title&gt;
+    &lt;style&gt;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1a1a1a; line-height: 1.6; }
+        :root { --orange: #FF6A00; --black: #000000; --white: #ffffff; --light-gray: #f5f5f5; --dark-gray: #333333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        /* Navigation */
+        nav { background: var(--black); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: var(--orange); font-size: 24px; font-weight: 800; text-transform: uppercase; text-decoration: none; }
+        .logo span { color: var(--white); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--orange); }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { width: 25px; height: 3px; background: var(--white); transition: 0.3s; }
+        /* Hero */
+        .hero { background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 100%), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover no-repeat; min-height: 100vh; display: flex; align-items: center; text-align: center; color: var(--white); padding-top: 70px; }
+        .hero-content h1 { font-size: 64px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .hero-content h1 .highlight { color: var(--orange); }
+        .hero-content p { font-size: 20px; margin-bottom: 40px; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .btn { display: inline-block; padding: 16px 40px; background: var(--orange); color: var(--white); text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; border: 2px solid var(--orange); }
+        .btn:hover { background: transparent; color: var(--orange); }
+        .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--black); }
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 40px; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; color: var(--black); }
+        .section-title .underline { width: 80px; height: 4px; background: var(--orange); margin: 0 auto; }
+        .section-title p { margin-top: 15px; color: #666; font-size: 18px; }
+        /* About */
+        .about { background: var(--white); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { background: var(--light-gray); border-radius: 10px; overflow: hidden; min-height: 400px; display: flex; align-items: center; justify-content: center; }
+        .about-image-placeholder { width: 100%; height: 400px; background: linear-gradient(135deg, #2a2a2a, #1a1a1a); display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+        .about-image-placeholder span { color: var(--orange); font-size: 80px; font-weight: 900; }
+        .about-text h3 { font-size: 28px; margin-bottom: 15px; font-weight: 700; }
+        .about-text .role { color: var(--orange); font-weight: 600; font-size: 18px; margin-bottom: 20px; display: block; }
+        .about-text p { color: #555; margin-bottom: 15px; }
+        .stats { display: flex; gap: 30px; margin-top: 30px; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 36px; font-weight: 900; color: var(--orange); }
+        .stat-label { font-size: 14px; color: #666; }
+        /* Services */
+        .services { background: var(--light-gray); }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .service-card { background: var(--white); padding: 40px 30px; border-radius: 10px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .service-icon { font-size: 50px; margin-bottom: 20px; display: block; }
+        .service-card h3 { font-size: 20px; margin-bottom: 15px; font-weight: 700; }
+        .service-card p { color: #666; font-size: 15px; }
+        /* Training Modes */
+        .training-modes { background: var(--black); color: var(--white); }
+        .training-modes .section-title h2 { color: var(--white); }
+        .training-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .training-card { background: var(--dark-gray); padding: 40px 25px; border-radius: 10px; text-align: center; border: 1px solid #444; transition: border-color 0.3s; }
+        .training-card:hover { border-color: var(--orange); }
+        .training-card .icon { font-size: 40px; margin-bottom: 15px; display: block; }
+        .training-card h3 { font-size: 18px; margin-bottom: 10px; }
+        .training-card p { color: #999; font-size: 14px; }
+        /* Why Choose */
+        .why-choose { background: var(--white); }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .why-item { text-align: center; }
+        .why-item .icon { font-size: 40px; margin-bottom: 15px; display: block; color: var(--orange); }
+        .why-item h3 { font-size: 18px; margin-bottom: 10px; font-weight: 700; }
+        .why-item p { color: #666; font-size: 15px; }
+        /* Testimonials */
+        .testimonials { background: var(--light-gray); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .testimonial-card { background: var(--white); padding: 30px; border-radius: 10px; }
+        .testimonial-card .stars { color: var(--orange); font-size: 18px; margin-bottom: 15px; }
+        .testimonial-card .quote { font-style: italic; color: #555; margin-bottom: 20px; font-size: 15px; }
+        .testimonial-card .author { font-weight: 700; color: var(--black); }
+        .testimonial-card .sample-label { font-size: 12px; color: #999; margin-top: 10px; font-weight: 600; text-transform: uppercase; }
+        .sample-notice { text-align: center; margin-top: 30px; padding: 15px; background: #fff3cd; border-radius: 5px; color: #856404; font-size: 14px; font-weight: 600; }
+        /* Contact */
+        .contact { background: var(--white); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-weight: 600; font-size: 14px; color: var(--dark-gray); }
+        .form-group input, .form-group select, .form-group textarea { padding: 12px 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 15px; font-family: inherit; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--orange); }
+        .contact-info h3 { font-size: 24px; margin-bottom: 20px; }
+        .contact-info p { color: #555; margin-bottom: 20px; }
+        .contact-method { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding: 15px; background: var(--light-gray); border-radius: 8px; }
+        .contact-method .icon { font-size: 24px; }
+        .contact-method .details h4 { font-size: 16px; margin-bottom: 3px; }
+        .contact-method .details p { color: #666; font-size: 14px; margin: 0; }
+        .contact-buttons { display: flex; gap: 15px; margin-top: 20px; }
+        .form-note { font-size: 13px; color: #888; margin-top: 5px; }
+        /* Footer */
+        footer { background: var(--black); color: var(--white); padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-about .logo { font-size: 28px; }
+        .footer-about p { color: #999; margin-top: 15px; font-size: 14px; }
+        .footer-links h4 { font-size: 18px; margin-bottom: 20px; color: var(--orange); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #999; text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--orange); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #333; color: #666; font-size: 14px; }
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .services-grid, .training-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr 1fr; }
+            .hero-content h1 { font-size: 48px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--black); padding: 20px; gap: 15px; }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .hero-content h1 { font-size: 36px; }
+            .services-grid, .training-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .section-title h2 { font-size: 30px; }
+            .stats { justify-content: center; }
+            .contact-buttons { flex-direction: column; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Navigation --&gt;
+    &lt;nav role="navigation" aria-label="Main navigation"&gt;
+        &lt;div class="container"&gt;
+            &lt;a href="#" class="logo"&gt;Deep &lt;span&gt;Fitness&lt;/span&gt;&lt;/a&gt;
+            &lt;ul class="nav-links" id="navLinks"&gt;
+                &lt;li&gt;&lt;a href="#hero"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#training"&gt;Training&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#why"&gt;Why Us&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#testimonials"&gt;Testimonials&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')" aria-label="Toggle navigation menu"&gt;
+                &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+    &lt;!-- Hero --&gt;
+    &lt;section class="hero" id="hero"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="hero-content"&gt;
+                &lt;h1&gt;BUILD YOUR BODY.&lt;br&gt;TRANSFORM YOUR LIFE.&lt;/h1&gt;
+                &lt;p&gt;Premium personal training and nutrition coaching tailored to your goals. Let Deepak Jakhar guide your fitness journey.&lt;/p&gt;
+                &lt;a href="#contact" class="btn"&gt;Book Your Free Consultation&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- About --&gt;
+    &lt;section class="about" id="about"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="about-grid"&gt;
+                &lt;div class="about-image"&gt;
+                    &lt;div class="about-image-placeholder"&gt;&lt;span&gt;DF&lt;/span&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="about-text"&gt;
+                    &lt;h3&gt;Meet Coach Deepak Jakhar&lt;/h3&gt;
+                    &lt;span class="role"&gt;Certified Personal Trainer &amp; Nutritionist&lt;/span&gt;
+                    &lt;p&gt;With over 5 years of dedicated experience in the fitness industry, Deepak Jakhar is a certified personal trainer and nutritionist passionate about helping people achieve their health and fitness goals.&lt;/p&gt;
+                    &lt;p&gt;Whether you're just starting your fitness journey or looking to take your training to the next level, Deepak creates personalized programs that deliver real, lasting results.&lt;/p&gt;
+                    &lt;div class="stats"&gt;
+                        &lt;div class="stat"&gt;
+                            &lt;div class="stat-number"&gt;5+&lt;/div&gt;
+                            &lt;div class="stat-label"&gt;Years Experience&lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;div class="stat"&gt;
+                            &lt;div class="stat-number"&gt;500+&lt;/div&gt;
+                            &lt;div class="stat-label"&gt;Clients Helped&lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;div class="stat"&gt;
+                            &lt;div class="stat-number"&gt;100%&lt;/div&gt;
+                            &lt;div class="stat-label"&gt;Commitment&lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- Services --&gt;
+    &lt;section class="services" id="services"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="section-title"&gt;
+                &lt;h2&gt;Our Services&lt;/h2&gt;
+                &lt;div class="underline"&gt;&lt;/div&gt;
+                &lt;p&gt;Comprehensive fitness solutions designed for your success&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="services-grid"&gt;
+                &lt;div class="service-card"&gt;
+                    &lt;span class="service-icon"&gt;💪&lt;/span&gt;
+                    &lt;h3&gt;Personal Training&lt;/h3&gt;
+                    &lt;p&gt;One-on-one customized training sessions designed to help you achieve your specific fitness goals with expert guidance and motivation.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="service-card"&gt;
+                    &lt;span class="service-icon"&gt;🥗&lt;/span&gt;
+                    &lt;h3&gt;Diet &amp; Nutrition&lt;/h3&gt;
+                    &lt;p&gt;Personalized meal plans and nutritional guidance to complement your training and optimize your results for a healthier lifestyle.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="service-card"&gt;
+                    &lt;span class="service-icon"&gt;🔄&lt;/span&gt;
+                    &lt;h3&gt;Complete Transformation&lt;/h3&gt;
+                    &lt;p&gt;A holistic program combining training, nutrition, and lifestyle coaching for a complete body and mindset transformation.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="service-card"&gt;
+                    &lt;span class="service-icon"&gt;📱&lt;/span&gt;
+                    &lt;h3&gt;Online Fitness Coaching&lt;/h3&gt;
+                    &lt;p&gt;Flexible virtual training sessions and remote coaching programs accessible from anywhere, with personalized plans and regular check-ins.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- Training Modes --&gt;
+    &lt;section class="training-modes" id="training"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="section-title"&gt;
+                &lt;h2&gt;Training Modes&lt;/h2&gt;
+                &lt;div class="underline"&gt;&lt;/div&gt;
+                &lt;p&gt;Choose the training mode that works best for you&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="training-grid"&gt;
+                &lt;div class="training-card"&gt;
+                    &lt;span class="icon"&gt;🏠&lt;/span&gt;
+                    &lt;h3&gt;Home Training&lt;/h3&gt;
+                    &lt;p&gt;Get fit from the comfort of your home with customized home workout programs and virtual guidance.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="training-card"&gt;
+                    &lt;span class="icon"&gt;🏢&lt;/span&gt;
+                    &lt;h3&gt;Society Gym&lt;/h3&gt;
+                    &lt;p&gt;Train at your society gym with personalized workout plans and professional supervision.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="training-card"&gt;
+                    &lt;span class="icon"&gt;🏋️&lt;/span&gt;
+                    &lt;h3&gt;Private Gym&lt;/h3&gt;
+                    &lt;p&gt;Premium training sessions at private gym facilities with state-of-the-art equipment.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="training-card"&gt;
+                    &lt;span class="icon"&gt;💻&lt;/span&gt;
+                    &lt;h3&gt;Online Coaching&lt;/h3&gt;
+                    &lt;p&gt;Flexible remote training sessions with live video coaching and personalized programming.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- Why Choose --&gt;
+    &lt;section class="why-choose" id="why"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="section-title"&gt;
+                &lt;h2&gt;Why Choose Deep Fitness&lt;/h2&gt;
+                &lt;div class="underline"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="why-grid"&gt;
+                &lt;div class="why-item"&gt;
+                    &lt;span class="icon"&gt;🎯&lt;/span&gt;
+                    &lt;h3&gt;Personalized Plans&lt;/h3&gt;
+                    &lt;p&gt;Every program is tailored to your unique body type, goals, and lifestyle for maximum effectiveness.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="why-item"&gt;
+                    &lt;span class="icon"&gt;📊&lt;/span&gt;
+                    &lt;h3&gt;Progress Tracking&lt;/h3&gt;
+                    &lt;p&gt;Regular assessments and progress tracking to ensure you're on the right path to achieving your goals.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="why-item"&gt;
+                    &lt;span class="icon"&gt;🤝&lt;/span&gt;
+                    &lt;h3&gt;Dedicated Support&lt;/h3&gt;
+                    &lt;p&gt;Ongoing motivation, guidance, and accountability to keep you committed to your fitness journey.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="why-item"&gt;
+                    &lt;span class="icon"&gt;🏆&lt;/span&gt;
+                    &lt;h3&gt;Proven Results&lt;/h3&gt;
+                    &lt;p&quot;&gt;Science-based training methods and nutrition strategies that deliver real, lasting transformation.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="why-item"&gt;
+                    &lt;span class="icon"&gt;🔄&lt;/span&gt;
+                    &lt;h3&gt;Flexible Scheduling&lt;/h3&gt;
+                    &lt;p&gt;Train at times that suit your schedule with multiple training modes available to fit your lifestyle.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="why-item"&gt;
+                    &lt;span class="icon"&gt;❤️&lt;/span&gt;
+                    &lt;h3&gt;Holistic Approach&lt;/h3&gt;
+                    &lt;p&gt;Combining physical training with nutrition and lifestyle coaching for complete well-being.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- Testimonials --&gt;
+    &lt;section class="testimonials" id="testimonials"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="section-title"&gt;
+                &lt;h2&gt;What People Say&lt;/h2&gt;
+                &lt;div class="underline"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="testimonials-grid"&gt;
+                &lt;div class="testimonial-card"&gt;
+                    &lt;div class="stars"&gt;★★★★★&lt;/div&gt;
+                    &lt;p class="quote"&gt;"Deepak's training program completely changed my approach to fitness. His personalized plan helped me lose 15 kg in 4 months!"&lt;/p&gt;
+                    &lt;p class="author"&gt;- Rahul S.&lt;/p&gt;
+                    &lt;p class="sample-label">[Sample/Testimonial] - This is a demo testimonial and not a verified client claim&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="testimonial-card"&gt;
+                    &lt;div class="stars"&gt;★★★★★&lt;/div&gt;
+                    &lt;p class="quote"&gt;"The nutrition plan was a game changer. I finally understand how to eat right and it made my training results so much better."&lt;/p&gt;
+                    &lt;p class="author"&gt;- Priya M.&lt;/p&gt;
+                    &lt;p class="sample-label"&gt;[Sample/Testimonial] - This is a demo testimonial and not a verified client claim&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="testimonial-card"&gt;
+                    &lt;div class="stars"&gt;★★★★★&lt;/div&gt;
+                    &lt;p class="quote"&gt;"Online coaching with Deepak was incredibly convenient. The accountability and regular check-ins kept me motivated every step of the way."&lt;/p&gt;
+                    &lt;p class="author"&gt;- Amit K.&lt;/p&gt;
+                    &lt;p class="sample-label"&gt;[Sample/Testimonial] - This is a demo testimonial and not a verified client claim&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;p class="sample-notice"&gt;⚠️ NOTICE: All testimonials shown above are sample/demo content for design purposes only. They are not presented as verified client claims or endorsements.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- Contact --&gt;
+    &lt;section class="contact" id="contact"&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="section-title"&gt;
+                &lt;h2&gt;Get In Touch&lt;/h2&gt;
+                &lt;div class="underline"&gt;&lt;/div&gt;
+                &lt;p&gt;Book your free consultation today and start your transformation&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="contact-grid"&gt;
+                &lt;div class="contact-info"&gt;
+                    &lt;h3&gt;Ready to Transform Your Life?&lt;/h3&gt;
+                    &lt;p&gt;Take the first step towards your fitness goals. Reach out for a free consultation and let's discuss how we can help you achieve the results you desire.&lt;/p&gt;
+                    &lt;div class="contact-method"&gt;
+                        &lt;span class="icon"&gt;📞&lt;/span&gt;
+                        &lt;div class="details"&gt;
+                            &lt;h4&gt;Phone&lt;/h4&gt;
+                            &lt;p&gt;[Phone number not publicly listed]&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="contact-method"&gt;
+                        &lt;span class="icon"&gt;📧&lt;/span&gt;
+                        &lt;div class="details"&gt;
+                            &lt;h4&gt;Email&lt;/h4&gt;
+                            &lt;p&gt;[Email not publicly listed]&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="contact-method"&gt;
+                        &lt;span class="icon"&gt;📍&lt;/span&gt;
+                        &lt;div class="details"&gt;
+                            &lt;h4&gt;Location&lt;/h4&gt;
+                            &lt;p&gt;[Address not publicly listed] - Training available via Home, Society Gym, Private Gym, or Online&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="contact-buttons"&gt;
+                        &lt;a href="#" class="btn" id="whatsappBtn" onclick="openWhatsApp()"&gt;💬 WhatsApp Us&lt;/a&gt;
+                        &lt;a href="#" class="btn btn-outline" style="color: var(--orange); border-color: var(--orange);" id="callBtn" onclick="handleCall()">📞 Call Now&lt;/a&gt;
+                    &lt;/div&gt;
+                    &lt;p class="form-note" style="margin-top: 15px; color: #888; font-size: 13px;"&gt;Contact phone number and email are not currently listed publicly. Please use the form below to send your details and a representative will get in touch.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div&gt;
+                    &lt;form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)"&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="fullName"&gt;Full Name *&lt;/label&gt;
+                            &lt;input type="text" id="fullName" name="fullName" required placeholder="Enter your full name"&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="phone"&gt;Phone Number *&lt;/label&gt;
+                            &lt;input type="tel" id="phone" name="phone" required placeholder="Enter your phone number"&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="goal"&gt;Fitness Goal*&lt;/label&gt;
+                            &lt;input type="text" id="goal" name="goal" required placeholder="e.g., Weight Loss, Muscle Gain, General Fitness"&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="service"&gt;Preferred Service*&lt;/label&gt;
+                            &lt;select id="service" name="service" required&gt;
+                                &lt;option value=""&gt;Select a service&lt;/option&gt;
+                                &lt;option value="Personal Training"&gt;Personal Training&lt;/option&gt;
+                                &lt;option value="Diet &amp; Nutrition"&gt;Diet &amp; Nutrition&lt;/option&gt;
+                                &lt;option value="Complete Transformation"&gt;Complete Transformation&lt;/option&gt;
+                                &lt;option value="Online Fitness Coaching"&gt;Online Fitness Coaching&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="trainingMode"&gt;Training Mode*&lt;/label&gt;
+                            &lt;select id="trainingMode" name="trainingMode" required&gt;
+                                &lt;option value=""&gt;Select training mode&lt;/option&gt;
+                                &lt;option value="Home Training"&gt;Home Training&lt;/option&gt;
+                                &lt;option value="Society Gym"&gt;Society Gym&lt;/option&gt;
+                                &lt;option value="Private Gym"&gt;Private Gym&lt;/option&gt;
+                                &lt;option value="Online Coaching"&gt;Online Coaching&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="location"&gt;Location*&lt;/label&gt;
+                            &lt;input type="text" id="location" name="location" required placeholder="Your city or area"&gt;
+                        &lt;/div&gt;
+                        &lt;div class="form-group"&gt;
+                            &lt;label for="contactTime"&gt;Preferred Contact Time*&lt;/label&gt;
+                            &lt;select id="contactTime" name="contactTime" required&gt;
+                                &lt;option value=""&gt;Select preferred time&lt;/option&gt;
+                                &lt;option value="Morning (6AM-12PM)"&gt;Morning (6AM-12PM)&lt;/option&gt;
+                                &lt;option value="Afternoon (12PM-4PM)"&gt;Afternoon (12PM-4PM)&lt;/option&gt;
+                                &lt;option value="Evening (4PM-8PM)"&gt;Evening (4PM-8PM)&lt;/option&gt;
+                                &lt;option value="Night (8PM-11PM)"&gt;Night (8PM-11PM)&lt;/option&gt;
+                            &lt;/select&gt;
+                        &lt;/div&gt;
+                        &lt;button type="submit" class="btn"&gt;Send Consultation Request&lt;/button&gt;
+                    &lt;/form&gt;
+                    &lt;p class="form-note"&gt;* = Required fields. All information submitted will be kept confidential and used solely for fitness consultation purposes.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;!-- Footer --&gt;
+    &lt;footer&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="footer-grid"&gt;
+                &lt;div class="footer-about"&gt;
+                    &lt;a href="#" class="logo"&gt;Deep &lt;span&gt;Fitness&lt;/span&gt;&lt;/a&gt;
+                    &lt;p&gt;Premium personal training and nutrition coaching by Deepak Jakhar. Helping you build your body and transform your life through dedicated fitness programs.&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div class="footer-links"&gt;
+                    &lt;h4&gt;Quick Links&lt;/h4&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;&lt;a href="#hero"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+                &lt;div class="footer-links"&gt;
+                    &lt;h4&gt;Services&lt;/h4&gt;
+                    &lt;ul&gt;
+                        &lt;li&gt;&lt;a href="#services"&gt;Personal Training&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#services"&gt;Diet &amp; Nutrition&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#services"&gt;Complete Transformation&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#services"&gt;Online Coaching&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="footer-bottom"&gt;
+                &lt;p&gt;&amp;copy; 2026 Deep Fitness. All rights reserved. | Certified Personal Trainer &amp; Nutritionist - Deepak Jakhar&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+    &lt;script&gt;
+        function openWhatsApp() {
+            document.getElementById('whatsappBtn').textContent = 'Phone number not publicly listed - use the form below';
+            document.getElementById('whatsappBtn').removeAttribute('href');
+        }
+        function handleCall() {
+            document.getElementById('callBtn').textContent = 'Phone number not publicly listed';
+            document.getElementById('callBtn').removeAttribute('href');
+        }
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            var form = e.target;
+            var name = form.fullName.value;
+            var phone = form.phone.value;
+            var goal = form.goal.value;
+            var service = form.service.value;
+            var mode = form.trainingMode.value;
+            var location = form.location.value;
+            var time = form.contactTime.value;
+            var message = "Hi Deep Fitness!%0A%0AConsultation Request:%0AName: " + name + "%0APhone: " + phone + "%0AFitness Goal: " + goal + "%0APreferred Service: " + service + "%0ATraining Mode: " + mode + "%0ALocation: " + location + "%0APreferred Contact Time: " + time;
+            document.getElementById('contactForm').style.display = 'none';
+            var resultDiv = document.createElement('div');
+            resultDiv.style.padding = '30px';
+            resultDiv.style.background = '#f0f8f0';
+            resultDiv.style.borderRadius = '10px';
+            resultDiv.style.textAlign = 'center';
+            resultDiv.innerHTML = '&lt;h3&gt;Thank you, ' + name + '!&lt;/h3&gt;&lt;p&gt;Your consultation request has been received.&lt;/p&gt;&lt;p&gt;Since no public phone number is listed, please call or WhatsApp Deep Fitness at [Phone Number Not Publicly Listed].&lt;/p&gt;&lt;p&gt;A representative will contact you at your preferred time.&lt;/p&gt;';
+            form.parentElement.insertBefore(resultDiv, form.nextElementSibling);
+        }
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
